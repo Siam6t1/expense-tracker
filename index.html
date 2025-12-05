@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker - Dashboard</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+      <!-- Favicons -->
+    <link href="assests/Expense Tracker.jpeg" rel="icon">
+</head>
+<body class="dark-bg min-h-screen dark">
+
+    <!-- Main Application Container -->
+    <div id="app" class="max-w-7xl mx-auto p-4 md:p-8">
+
+        <!-- Navigation Bar -->
+        <nav class="glass-card flex justify-between items-center p-4 mb-8 sticky top-0 z-50">
+            <h1 class="text-2xl font-bold text-white">💰Expense Tracker</h1>
+            <div class="flex items-center space-x-4">
+                <a href="index.html" class="nav-button text-indigo-400 p-2 rounded-full bg-indigo-900">
+                    <i data-lucide="layout-dashboard" class="w-6 h-6"></i>
+                </a>
+                <a href="add.html" class="nav-button text-slate-300 hover:text-indigo-400 p-2 rounded-full transition duration-200">
+                    <i data-lucide="plus-circle" class="w-6 h-6"></i>
+                </a>
+                <a href="transactions.html" class="nav-button text-slate-300 hover:text-indigo-400 p-2 rounded-full transition duration-200">
+                    <i data-lucide="receipt-text" class="w-6 h-6"></i>
+                </a>
+                <a href="profile.html" class="nav-button text-slate-300 hover:text-indigo-400 p-2 rounded-full transition duration-200">
+                    <i data-lucide="user" class="w-6 h-6"></i>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Notification Message Box -->
+        <div id="message-box" class="fixed top-20 right-4 p-4 rounded-lg shadow-xl z-[999] transition-opacity duration-300 opacity-0 pointer-events-none text-white font-medium" role="alert"></div>
+
+        <!-- Dashboard Page -->
+        <section id="dashboard" class="space-y-8">
+            <h2 class="text-3xl font-extrabold text-white mb-6">Dashboard</h2>
+
+            <!-- Summary Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Total Balance -->
+                <div class="glass-card p-6 text-center transform hover:scale-[1.02] duration-300">
+                    <i data-lucide="wallet" class="w-8 h-8 mx-auto mb-3 text-indigo-500"></i>
+                    <p class="text-sm font-semibold text-slate-400 uppercase">মোট ব্যালেন্স</p>
+                    <p id="total-balance" class="text-4xl font-black text-white mt-1">₹ 0</p>
+                </div>
+                <!-- Total Income -->
+                <div class="glass-card p-6 text-center transform hover:scale-[1.02] duration-300">
+                    <i data-lucide="arrow-up-circle" class="w-8 h-8 mx-auto mb-3 text-green-500"></i>
+                    <p class="text-sm font-semibold text-slate-400 uppercase">মোট আয়</p>
+                    <p id="total-income" class="text-4xl font-black text-white mt-1">₹ 0</p>
+                </div>
+                <!-- Total Expense -->
+                <div class="glass-card p-6 text-center transform hover:scale-[1.02] duration-300">
+                    <i data-lucide="arrow-down-circle" class="w-8 h-8 mx-auto mb-3 text-red-500"></i>
+                    <p class="text-sm font-semibold text-slate-400 uppercase">মোট খরচ</p>
+                    <p id="total-expense" class="text-4xl font-black text-white mt-1">₹ 0</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Charts Section -->
+                <div class="glass-card p-6">
+                    <h3 class="text-xl font-bold text-white mb-4">মাসিক খরচের ট্রেন্ড (Line Chart)</h3>
+                    <div class="h-64">
+                        <canvas id="monthly-chart"></canvas>
+                    </div>
+                </div>
+                <div class="glass-card p-6">
+                    <h3 class="text-xl font-bold text-white mb-4">ক্যাটাগরি-ভিত্তিক খরচ (Pie Chart)</h3>
+                    <div class="h-64">
+                        <canvas id="category-chart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="glass-card p-6 lg:col-span-2">
+                    <h3 class="text-xl font-bold text-white mb-4 flex justify-between items-center">
+                        সাম্প্রতিক লেনদেন
+                        <a href="transactions.html" class="text-indigo-400 hover:text-indigo-300 text-sm font-medium">সব দেখুন</a>
+                    </h3>
+                    <div id="recent-transactions-list" class="space-y-3 custom-scrollbar max-h-72 overflow-y-auto">
+                        <p class="text-slate-400">কোনো সাম্প্রতিক লেনদেন নেই।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            loadData();
+            updateDashboard();
+            renderRecentTransactions();
+            renderCharts();
+        });
+    </script>
+</body>
+</html>

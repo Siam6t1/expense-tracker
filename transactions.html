@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker - All Transictions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/style.css">
+          <!-- Favicons -->
+    <link href="assests/Expense Tracker.jpeg" rel="icon">
+</head>
+<body class="dark-bg min-h-screen dark">
+
+    <div class="max-w-7xl mx-auto p-4 md:p-8">
+        <!-- Navigation Bar -->
+        <nav class="glass-card flex justify-between items-center p-4 mb-8 sticky top-0 z-50">
+            <h1 class="text-2xl font-bold text-white">💰Expense Tracker</h1>
+            <div class="flex items-center space-x-4">
+                <a href="index.html" class="nav-button text-slate-300 hover:text-indigo-400 p-2 rounded-full transition duration-200">
+                    <i data-lucide="layout-dashboard" class="w-6 h-6"></i>
+                </a>
+                <a href="add.html" class="nav-button text-slate-300 hover:text-indigo-400 p-2 rounded-full transition duration-200">
+                    <i data-lucide="plus-circle" class="w-6 h-6"></i>
+                </a>
+                <a href="transactions.html" class="nav-button text-indigo-400 p-2 rounded-full bg-indigo-900">
+                    <i data-lucide="receipt-text" class="w-6 h-6"></i>
+                </a>
+                <a href="profile.html" class="nav-button text-slate-300 hover:text-indigo-400 p-2 rounded-full transition duration-200">
+                    <i data-lucide="user" class="w-6 h-6"></i>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Notification Message Box -->
+        <div id="message-box" class="fixed top-20 right-4 p-4 rounded-lg shadow-xl z-[999] transition-opacity duration-300 opacity-0 pointer-events-none text-white font-medium" role="alert"></div>
+
+        <!-- Transactions Page -->
+        <section>
+            <h2 class="text-3xl font-extrabold text-white mb-6">All Transictions</h2>
+
+            <!-- Filter & Search Bar -->
+            <div class="glass-card p-4 mb-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label for="filter-type" class="block text-sm font-medium text-slate-300 mb-1">প্রকারভেদ</label>
+                    <select id="filter-type" onchange="renderTransactions()" class="w-full p-2 glass-card focus:ring-indigo-500 focus:border-indigo-500 border-transparent rounded-lg text-white outline-none">
+                        <option value="all">সব</option>
+                        <option value="expense">খরচ</option>
+                        <option value="income">আয়</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="filter-category" class="block text-sm font-medium text-slate-300 mb-1">ক্যাটাগরি</label>
+                    <select id="filter-category" onchange="renderTransactions()" class="w-full p-2 glass-card focus:ring-indigo-500 focus:border-indigo-500 border-transparent rounded-lg text-white outline-none">
+                        <option value="all">সব ক্যাটাগরি</option>
+                        <!-- Categories will be populated by JS -->
+                    </select>
+                </div>
+                <div>
+                    <label for="filter-date" class="block text-sm font-medium text-slate-300 mb-1">তারিখ</label>
+                    <input type="month" id="filter-date" onchange="renderTransactions()" class="w-full p-2 glass-card focus:ring-indigo-500 focus:border-indigo-500 border-transparent rounded-lg text-white outline-none">
+                </div>
+            </div>
+
+            <!-- Transaction List -->
+            <div class="glass-card p-6">
+                <div class="hidden md:grid grid-cols-5 gap-4 font-bold text-slate-300 border-b border-slate-700 pb-2 mb-3">
+                    <p class="col-span-1">তারিখ</p>
+                    <p class="col-span-1">শিরোনাম</p>
+                    <p class="col-span-1">ক্যাটাগরি</p>
+                    <p class="col-span-1 text-right">পরিমাণ (₹)</p>
+                    <p class="col-span-1 text-center">অ্যাকশন</p>
+                </div>
+                <div id="transactions-list" class="space-y-3 custom-scrollbar max-h-[60vh] overflow-y-auto">
+                    <!-- Transactions will be inserted here -->
+                </div>
+                <p id="no-transactions-message" class="text-slate-400 text-center mt-4 hidden">এই ফিল্টার অনুযায়ী কোনো লেনদেন পাওয়া যায়নি।</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            loadData();
+            
+            // Set current month for date filter
+            const today = new Date();
+            const yearMonth = today.toISOString().substring(0, 7);
+            document.getElementById('filter-date').value = yearMonth;
+            
+            // Initial render
+            renderTransactions();
+            populateFilterCategories();
+        });
+        
+        function editTransaction(id) {
+            window.location.href = `add.html?edit=${id}`;
+        }
+    </script>
+</body>
+</html>
